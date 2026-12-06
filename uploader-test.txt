@@ -1,1 +1,0 @@
-Uploader test — our own GitHub uploader works.
