@@ -415,19 +415,6 @@
 <main class="wrap">
 
 
-  <section class="countdown" aria-label="Federal hemp ban countdown">
-    <div>
-      <div class="cd-label">Federal hemp ban deadline: <span>December 11, 2026</span></div>
-      <div class="cd-date">The federal definition of hemp changes — total THC counts, and a 0.4&nbsp;mg per-container cap begins.</div>
-      <div class="cd-petition"><a href="https://ctrk.klclick.com/l/01M98EJSX3Z3K218TRZDAC652R_0" target="_blank" rel="noopener noreferrer">Sign the petition — ask Congress for more time to finalise hemp rules before Dec 11</a></div>
-    </div>
-    <div class="cd-clock" role="timer" aria-label="Time remaining until December 11, 2026">
-      <div class="cd-cell"><b id="cdD">–</b><small>Days</small></div>
-      <div class="cd-cell"><b id="cdH">–</b><small>Hours</small></div>
-      <div class="cd-cell"><b id="cdM">–</b><small>Mins</small></div>
-      <div class="cd-cell"><b id="cdS">–</b><small>Secs</small></div>
-    </div>
-  </section>
 
   <article class="reader" id="reader" aria-live="polite"></article>
 
@@ -858,19 +845,6 @@
     renderFeed();
   });
 
-  /* Countdown to Dec 11, 2026 (Eastern) */
-  var target = new Date('2026-12-11T00:00:00-05:00').getTime();
-  function pad(n){ return (n<10?'0':'')+n; }
-  function tick(){
-    var diff = Math.max(0, target - Date.now());
-    var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000),
-        m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
-    document.getElementById('cdD').textContent = d;
-    document.getElementById('cdH').textContent = pad(h);
-    document.getElementById('cdM').textContent = pad(m);
-    document.getElementById('cdS').textContent = pad(s);
-  }
-  tick(); setInterval(tick, 1000);
 
   /* ---------- Original article reader ---------- */
   var ARTICLES = {
