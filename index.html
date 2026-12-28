@@ -1046,6 +1046,52 @@
 
   renderHero();
   renderFeed();
+  /* LIVE Dec 28, 2026 (sean approved): shareable section links (clean path routes, no copy button) */
+  (function(){
+    var BASE='https://trichomezone.com/';
+    var ROUTES={'latest-news':'Latest News','us-policy':'US Policy & Regulation','business-markets':'Business & Markets','international':'International','science-health':'Science & Health','new-york':'New York','california':'California','original-articles':'Original Articles','grow-guide':'Grow Guide'};
+    var SLUGS={}; Object.keys(ROUTES).forEach(function(s){SLUGS[ROUTES[s]]=s;});
+    var PAGES={'privacy-policy':'privacy','terms':'terms','about':'about','contact':'contact'};
+    function setHash(slug){ var p=(slug==='home'?'/':'/'+slug+'/'); if(location.pathname!==p){try{history.pushState(null,'',p);}catch(e){}} }
+    function selectCat(cat){
+      state.cat=cat; state.shown=PAGE; state.query='';
+      var pills=catNav.querySelectorAll('.pill');
+      for(var i=0;i<pills.length;i++) pills[i].setAttribute('aria-pressed', CATS[i]===cat?'true':'false');
+      closeReader(); closePages();
+      if(cat==='Grow Guide'){openGuide();return;}
+      closeGuide(); renderFeed();
+    }
+    function applyRoute(){
+      var slug=(location.pathname||'/').replace(/^\/+|\/+$/g,'').toLowerCase(); if(!slug&&location.hash){slug=location.hash.replace(/^#/,'').toLowerCase(); if(slug)try{history.replaceState(null,'','/'+slug+'/');}catch(e){}} if(!slug)return;
+      if(ROUTES[slug]) selectCat(ROUTES[slug]);
+      else if(PAGES[slug]) openPage(PAGES[slug]);
+      else if(slug==='newsletter'){selectCat('Latest News');var el=document.getElementById('newsletterBottom');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'});},80);}
+      else if(/^article-[1-5]$/.test(slug)){openArticle(parseInt(slug.slice(8),10));}
+    }
+    // category pills update the hash
+    var pills=catNav.querySelectorAll('.pill');
+    for(var i=0;i<pills.length;i++)(function(idx){
+      pills[idx].addEventListener('click',function(){var s=SLUGS[CATS[idx]]; if(s)setHash(s);});
+    })(i);
+    document.querySelectorAll('[data-open-page]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var p=b.getAttribute('data-open-page');
+        Object.keys(PAGES).forEach(function(s){if(PAGES[s]===p)setHash(s);});
+      });
+    });
+    document.querySelectorAll('[data-close-page]').forEach(function(b){
+      b.addEventListener('click',function(){setHash('latest-news');});
+    });
+    document.addEventListener('click',function(e){
+      var a=e.target.closest?e.target.closest('[data-open]'):null;
+      if(a){var id=a.getAttribute('data-open'); setHash('article-'+id);}
+      if(e.target.id==='readerBack') setHash(SLUGS[state.cat]||'latest-news');
+    });
+    window.addEventListener('popstate',applyRoute); window.addEventListener('hashchange',applyRoute);
+    applyRoute();
+    if(location.pathname!=='/') setTimeout(function(){window.scrollTo(0,0);},350);
+  })();
+
 })();
 </script>
 
@@ -1055,6 +1101,6 @@
 .masthead-logo{display:block;width:min(680px,96vw);height:auto;margin:0 auto}
 header.site.masthead{padding-bottom:6px}
 </style>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "094c3f7a6dfb4371aebedbf408261a8b"}'></script><!-- End Cloudflare Web Analytics -->
+<style id="clean-url-dec27">/* LIVE Dec 28, 2026: clean URL routing only - no copy button */</style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "094c3f7a6dfb4371aebedbf408261a8b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
